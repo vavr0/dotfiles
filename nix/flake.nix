@@ -52,7 +52,7 @@
             bear
             cmake
             black
-            clang-tools
+            # clang-tools
             cppcheck
             shfmt
             stylua
@@ -69,6 +69,24 @@
             emacs
             lftp
             jujutsu
+            vis
+
+            dotnet-sdk
+            lua-language-server
+            nixd
+            rust-analyzer
+            typescript-language-server
+            typescript
+            gopls
+            basedpyright
+            ruff
+            zls
+            bash-language-server
+            tinymist
+            vscode-langservers-extracted # HTML, CSS, JSON
+            markdown-oxide
+            lldb                       # provides lldb-dap
+
           ];
 
           homebrew = {
@@ -87,6 +105,7 @@
               "helium-browser"
               "vial"
               "zotero"
+              "battle-net"
               "sioyek"
             ];
             brews = [

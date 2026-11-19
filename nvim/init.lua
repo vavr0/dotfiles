@@ -101,6 +101,7 @@ vim.pack.add({
     { src = "https://github.com/mfussenegger/nvim-jdtls" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter",        version = 'main' },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" },
+    { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     { src = "https://github.com/saghen/blink.cmp",                       version = vim.version.range("^1") },
     { src = "https://github.com/rafamadriz/friendly-snippets" },
     { src = "https://github.com/rose-pine/neovim" },
@@ -340,6 +341,8 @@ treesitter.install({
     "cpp",
     "glsl",
     "lua",
+    "markdown",
+    "markdown_inline",
     "python",
     "typst",
     "vim",
@@ -355,6 +358,28 @@ require("treesitter-context").setup({
     max_lines = 3,
     trim_scope = "outer",
     auto_install = true,
+})
+
+require("render-markdown").setup({
+    pipe_table = { preset = "round" },
+    render_modes = { "n", "v", "i", "c" },
+    heading = {
+        icons = { " 󰎤 ", "  󰎧 ", "  󰎪 ", " 󰎭 ", " 󰎱 ", " 󰇏 " },
+        backgrounds = {
+            "Headline1Bg", "Headline2Bg", "Headline3Bg",
+            "Headline4Bg", "Headline5Bg", "Headline6Bg",
+        },
+    },
+    indent = {
+        enabled = true,
+        render_modes = false,
+        per_level = 2,
+        skip_level = 1,
+        skip_heading = true,
+        icon = " ",
+        priority = 0,
+        highlight = "RenderMarkdownIndent",
+    },
 })
 
 
@@ -406,7 +431,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking text",
     group = vim.api.nvim_create_augroup("vavro-highlight-yank", { clear = true }),
     callback = function()
-        vim.highlight.on_yank({ higroup = "YankHighlight", timeout = 150 })
+        vim.hl.on_yank({ higroup = "YankHighlight", timeout = 150 })
     end,
 })
 
@@ -487,13 +512,13 @@ map("n", "<leader>o", "<cmd>Oil --preview --float<CR>", { desc = "Open parent di
 map("n", "<C-j>", "<cmd>cnext<CR>zz", { desc = "Next quickfix" })
 map("n", "<C-k>", "<cmd>cprev<CR>zz", { desc = "Prev quickfix" })
 map("n", "<C-q>", helpers.toggle_quickfix, { desc = "Toggle quickfix" })
-map("n", "<C-h>", "<cmd>1argument<CR>", { desc = "arg 1" })
-map("n", "<C-l>", "<cmd>2argument<CR>", { desc = "arg 2" })
-map("n", "<C-n>", "<cmd>3argument<CR>", { desc = "arg 3" })
-map("n", "<C-m>", "<cmd>4argument<CR>", { desc = "arg 4" })
-map("n", "<C-g>", "<cmd>5argument<CR>", { desc = "arg 5" })
-map("n", "<C-b>", "<cmd>6argument<CR>", { desc = "arg 6" })
-map("n", "<C-t>", "<cmd>7argument<CR>", { desc = "arg 7" })
+map("n", "<C-h>", "<cmd>1argument| args<CR>", { desc = "arg 1" })
+map("n", "<C-l>", "<cmd>2argument| args<CR>", { desc = "arg 2" })
+map("n", "<C-n>", "<cmd>3argument| args<CR>", { desc = "arg 3" })
+map("n", "<C-m>", "<cmd>4argument| args<CR>", { desc = "arg 4" })
+map("n", "<C-g>", "<cmd>5argument| args<CR>", { desc = "arg 5" })
+map("n", "<C-b>", "<cmd>6argument| args<CR>", { desc = "arg 6" })
+map("n", "<C-t>", "<cmd>7argument| args<CR>", { desc = "arg 7" })
 
 
 map("n", "<C-s>", "<cmd>e #<CR>", { desc = "Alternate file" }) -- b#
