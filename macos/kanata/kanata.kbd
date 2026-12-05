@@ -1,0 +1,39 @@
+;; MacBook keyboard only. Hold physical Left Command for H/J/K/L arrows.
+(defcfg
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+)
+
+(defvar
+  hold-ms 110
+  left-hand  (q w e r t a s d f g z x c v b)
+  right-hand (y u i o p h j k l ; n m , . /)
+)
+
+;; A same-hand roll types the letter before the hold threshold.
+(defalias
+  a-mod    (tap-hold-tap-keys 0 $hold-ms a lsft $left-hand)
+  s-mod    (tap-hold-tap-keys 0 $hold-ms s lctl $left-hand)
+  d-mod    (tap-hold-tap-keys 0 $hold-ms d lalt $left-hand)
+  f-mod    (tap-hold-tap-keys 0 $hold-ms f lmet $left-hand)
+  j-mod    (tap-hold-tap-keys 0 $hold-ms j rmet $right-hand)
+  k-mod    (tap-hold-tap-keys 0 $hold-ms k ralt $right-hand)
+  l-mod    (tap-hold-tap-keys 0 $hold-ms l rctl $right-hand)
+  semi-mod (tap-hold-tap-keys 0 $hold-ms ; rsft $right-hand)
+)
+
+(defsrc)
+(deflayermap (base)
+  a @a-mod  s @s-mod  d @d-mod  f @f-mod
+  j @j-mod  k @k-mod  l @l-mod  ; @semi-mod
+  caps esc
+  esc XX
+  lctl XX  lalt XX  lsft XX
+  rmet bspc
+  lmet (layer-while-held nav)
+)
+
+(deflayermap (nav)
+  h left  j down  k up  l right
+)

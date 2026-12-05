@@ -61,6 +61,8 @@
             zig
             nixfmt
             ffmpeg
+            rustc
+            cargo
             go
             llvm
             imagemagick
