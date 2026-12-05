@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+selected="$(
+  fd -t f -e pdf . "$HOME/personal" "$HOME/Documents/books" \
+    | fzf --border --layout reverse --height 80%
+)"
+[[ -z "${selected:-}" ]] && exit 0
+sioyek --reuse-window "$selected" >/dev/null 2>&1 & disown
+
