@@ -80,77 +80,85 @@
 	ripgrep
 	zoxide
 	fzf
-	  wget
-	  fastfetch
-	  lf
-	  zip
-	  unzip
-	  chafa
-	  kew
-	  man-pages
+    wget
+    fastfetch
+    lf
+    zip
+    unzip
+    chafa
+    kew
+    man-pages
+
+    lutris
 
 
-	  librewolf
-	  firefox
-	  foot
-	  tmux
-	  neovim 
-	  git
-	  gh
-	  jujutsu
-	  pi-coding-agent
-	  vis
+    librewolf
+    firefox
+    foot
+    tmux
+    neovim 
+    git
+    gh
+    jujutsu
+    pi-coding-agent
+    vis
 
-	  vesktop
-	  codex
-	  vial
-	  nicotine-plus
-	  (sioyek.overrideAttrs (old: {
-				 postPatch = (old.postPatch or "") + ''
-				 substituteInPlace \
-				 pdf_viewer/main.cpp \
-				 pdf_viewer/pdf_view_opengl_widget.cpp \
-				 --replace-fail 'format.setVersion(3, 3);' \
-				 'format.setVersion(3, 3); format.setRenderableType(QSurfaceFormat::OpenGL);'
-				 '';
-				 }))
+    vesktop
+    codex
+    vial
+    nicotine-plus
+    (sioyek.overrideAttrs (old: {
+                           postPatch = (old.postPatch or "") + ''
+                           substituteInPlace \
+                           pdf_viewer/main.cpp \
+                           pdf_viewer/pdf_view_opengl_widget.cpp \
+                           --replace-fail 'format.setVersion(3, 3);' \
+                           'format.setVersion(3, 3); format.setRenderableType(QSurfaceFormat::OpenGL);'
+                           '';
+                           }))
 
-	  wlr-randr
-	  wl-clipboard
-	  wl-clip-persist
-	  mako
-	  swaybg
-	  fuzzel
+  wlr-randr
+      wl-clipboard
+      wl-clip-persist
+      cliphist
+      xclip
+      grim
+      slurp
+      mako
+      swaybg
+      fuzzel
 
-	  # tooling
-	cmake
-	   gcc
-   gnumake
-   tree-sitter
-   clang-tools
-	bear
-	     lua-language-server
-	     nixd
-	     rustc
-	     cargo
-	     rust-analyzer
-	     rustfmt
-	     python3
-	     uv
-	  typst
-	     clippy
-	     basedpyright
-	     ruff
-	     bash-language-server
-	     shellcheck
-	     shfmt
-	     vscode-langservers-extracted
-	     typescript-language-server
-	     typescript
-	     lldb
+# tooling
+      cmake
+      gcc
+      gnumake
+      tree-sitter
+      clang-tools
+      bear
+      lua-language-server
+      nixd
+      rustc
+      cargo
+      rust-analyzer
+      rustfmt
+      python3
+      uv
+      typst
+      clippy
+      basedpyright
+      ruff
+      bash-language-server
+      shellcheck
+      shfmt
+      vscode-langservers-extracted
+      typescript-language-server
+      typescript
+      lldb
+      gdb
+      xxd
 
 
-	     nodejs
+      nodejs
   ];
 
 

@@ -2,8 +2,7 @@
 
 set -euo pipefail
 
-menu="Full\nArea\nClipboard\nCancel"
-choice="$(printf "%b" "$menu" | rofi -i -config "$HOME/.config/rofi/config.rasi" -dmenu -p "Screenshot")"
+choice=$(printf '%s\n' Full Area Clipboard Cancel | fuzzel --dmenu --only-match --no-sort --prompt 'Screenshot: ') || exit 0
 
 timestamp="$(date +%F_%H-%M-%S)"
 dir="$HOME/Pictures/Screenshots"
@@ -27,7 +26,7 @@ case "$choice" in
   Clipboard)
     region="$(select_region)" || exit 0
     [ -n "$region" ] || exit 0
-    grim -g "$region" - | wl-copy
+    grim -g "$region" - | wl-copy --type image/png
     ;;
   *)
     exit 0

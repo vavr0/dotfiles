@@ -1,0 +1,9 @@
+partial modifier_keys
+xkb_symbols "nonlocking" {
+    replace key <CAPS> {
+        type[Group1] = "ONE_LEVEL",
+        symbols[Group1] = [ Caps_Lock ],
+        actions[Group1] = [ VoidAction() ]
+    };
+    modifier_map None { Caps_Lock, <CAPS> };
+};

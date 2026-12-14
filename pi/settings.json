@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.7.0",
   "deviceId": "ef13fe68-2dee-4238-80c6-40a5253844bd",
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.1-sol",
@@ -13,5 +13,9 @@
     "npm:pi-open-tui@0.3.8",
     "npm:pi-ask-user-question@1.0.0",
     "npm:@tmustier/pi-queue-steer@0.2.2"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.44.0",
+    "{\"source\":\"npm:@tmustier/pi-queue-steer@0.2.2\",\"scope\":\"user\"}": "0.2.2"
+  }
 }

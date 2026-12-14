@@ -1,0 +1,65 @@
+add_newline = false
+format = "$directory$vcs$character"
+
+[directory]
+style = "#ebbcba"
+
+[vcs]
+order = ["jj", "git"]
+jj_modules = "$jj_bookmark$jj_change$jj_status${custom.repo_changes}"
+git_modules = "$git_branch$git_commit$git_state$git_status${custom.repo_changes}"
+
+[jj_bookmark]
+format = "[$symbol$bookmark]($style) "
+symbol = " "
+style = "#c4a7e7"
+
+[jj_change]
+format = "$commit "
+commit_hash_length = 7
+prefix_style = "dimmed #908caa"
+suffix_style = "dimmed #908caa"
+
+[jj_status]
+format = "([$conflicted]($style) )"
+conflicted = ""
+style = "bold #eb6f92"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = " "
+style = "#c4a7e7"
+
+[git_commit]
+format = "[$hash]($style) "
+commit_hash_length = 7
+only_detached = false
+style = "dimmed #908caa"
+
+[git_status]
+format = "([$conflicted]($style) )"
+conflicted = ""
+style = "bold #eb6f92"
+
+# One marker, regardless of how many kinds of file changes exist.
+[custom.repo_changes]
+when = true
+shell = ["sh"]
+format = "([$output]($style) )"
+style = "#ebbcba"
+command = '''
+if jj root >/dev/null 2>&1; then
+    jj --ignore-working-copy log --no-graph -r @ \
+        -T 'if(conflict || parents.any(|p| p.conflict()), "", if(empty, "", "●"))' 2>/dev/null
+else
+    changes=$(git status --porcelain --untracked-files=normal 2>/dev/null) || exit 0
+    if printf '%s\n' "$changes" | grep -Eq '^(DD|AU|UD|UA|DU|AA|UU) '; then
+        exit 0
+    fi
+    if [ -n "$changes" ]; then printf '●'; fi
+fi
+'''
+
+[character]
+success_symbol = "[λ](#c4a7e7)"
+error_symbol = "[λ](#eb6f92)"

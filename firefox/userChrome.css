@@ -1,0 +1,85 @@
+/* Compact Firefox chrome with native vertical tabs.
+   The sidebar is fully hidden when its native toggle is collapsed. */
+* {
+    font-family: "SauceCodePro Nerd Font", monospace !important;
+    font-weight: 600 !important;
+}
+
+/* Moderate compactness; retain the browser's native icon sizes. */
+:root {
+    --urlbar-height: 22px !important;
+}
+
+#nav-bar {
+    --toolbarbutton-inner-padding: 3px !important;
+    padding-block: 0 !important;
+}
+
+#urlbar {
+    font-size: 13px !important;
+}
+
+#page-action-buttons {
+    column-gap: 4px !important;
+}
+
+/* Square the outer sidebar. Leave its saved expanded width alone. */
+#sidebar-box,
+#sidebar,
+#sidebar-container {
+    border-radius: 0 !important;
+}
+
+/* Firefox 159 reflects the native toggle on sidebar-main[expanded].
+   Collapsed means no mini-rail or leftover resize strip. No hover rules. */
+#sidebar-container:has(> sidebar-main:not([expanded])),
+#sidebar-container:has(> sidebar-main:not([expanded])) + #sidebar-launcher-splitter {
+    display: none !important;
+}
+
+/* Compact vertical rows without shrinking favicons or forcing a width. */
+#tabbrowser-tabs[orient="vertical"] {
+    --tab-min-height: 28px !important;
+    --tab-margin-block: 1px !important;
+    --tab-padding-block-start: 1px !important;
+    --tab-padding-block-end: 1px !important;
+    --tab-height-with-margin-padding: calc(var(--tab-min-height) + 2 * var(--tab-margin-block) + var(--tab-padding-block-start) + var(--tab-padding-block-end)) !important;
+    --tab-padding-inline-vertical: 8px !important;
+    gap: 2px !important;
+    --tab-border-radius: 4px !important;
+    --tab-box-shadow-selected: none !important;
+    --tab-background-color-selected: #26233a !important;
+}
+
+/* Reduce row spacing, including Firefox's extra padding on the first tab. */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+    padding-block: 1px !important;
+}
+
+/* Keep the pinned-section resize handle, with less empty separator space. */
+#vertical-pinned-tabs-splitter {
+    min-height: 2px !important;
+    margin-block: 0 !important;
+}
+
+/* Slightly rounded tabs without the theme's gradient border or shadow. */
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+    border-radius: 4px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+/* Match Sidebery's saved 1px Rose selection outline, without changing layout. */
+#tabbrowser-tabs[orient="vertical"] .tab-background:is([selected], [multiselected]) {
+    background: #26233a !important;
+    outline: 1px solid #ebbcba !important;
+    outline-offset: -1px !important;
+}
+
+/* Retain a focus indicator only for actual keyboard focus, not selection. */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:focus-visible .tab-background {
+    outline: 1px solid #9ccfd8 !important;
+    outline-offset: -1px !important;
+}
